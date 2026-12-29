@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Читательский билет Хогвартса</title>
+<style>/* ======================================================
+   1. БАЗОВЫЙ UI И ЭЛЕМЕНТЫ (ДЛЯ ВСЕХ КАДРОВ)
+   ====================================================== */
+
+tw-sidebar, tw-icon, [title="Undo"] {
+  display: none !important;
+}
+
+tw-story {
+  font-family: "Georgia", serif;
+  font-size: 1.05em;
+  line-height: 1.55;
+  padding: 22px 18px 32px 18px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+tw-passage {
+  animation: magicFade 0.5s ease-out;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes magicFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.magic-portrait {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px auto;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.wizard-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 26px 0 16px 0;
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+
+.wizard-divider::before,
+.wizard-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+}
+
+.wizard-divider::before { margin-right: 12px; }
+.wizard-divider::after { margin-left: 12px; }
+
+tw-link {
+  font-weight: normal;
+  font-style: italic;
+  text-decoration: none;
+  border-bottom: none !important;
+  padding: 4px 0 4px 22px;
+  margin: 4px 0;
+  display: block;
+  position: relative;
+  line-height: 1.4;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+tw-link::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-size: 0.75em;
+  font-style: normal;
+}
+
+tw-link:active, tw-link:hover {
+  filter: brightness(1.2);
+  transform: translateX(3px);
+}
+
+
+/* ======================================================
+   2. СУТОЧНЫЕ ФОНЫ
+   ====================================================== */
+
+/* 🌙 НОЧЬ (22:00 - 06:00) */
+tw-story,
+tw-story[data-time="night"] {
+  background-color: #0b0d1b !important;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 100px 150px, #e3d2ff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 200px 80px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 250px 250px, #b2c8ff, rgba(0,0,0,0)),
+    radial-gradient(circle at 50% 30%, #1d1b38 0%, #0c0d1a 70%, #05050b 100%) !important;
+  background-size: 350px 350px, 350px 350px, 350px 350px, 350px 350px, 100% 100% !important;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat !important;
+  background-attachment: fixed !important;
+  color: #e6dfd3 !important;
+}
+
+tw-story[data-time="night"] .magic-portrait,
+tw-story:not([data-time]) .magic-portrait {
+  border: 1px solid rgba(216, 184, 116, 0.5);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 12px rgba(155, 135, 245, 0.25);
+}
+tw-story[data-time="night"] .wizard-divider,
+tw-story:not([data-time]) .wizard-divider { color: #d8b874; }
+tw-story[data-time="night"] .wizard-divider::before,
+tw-story[data-time="night"] .wizard-divider::after,
+tw-story:not([data-time]) .wizard-divider::before,
+tw-story:not([data-time]) .wizard-divider::after { border-bottom-color: rgba(216, 184, 116, 0.3); }
+tw-story[data-time="night"] tw-link,
+tw-story:not([data-time]) tw-link { color: #d8b874; }
+tw-story[data-time="night"] tw-link::before,
+tw-story:not([data-time]) tw-link::before { color: #9b87f5; }
+
+tw-story[data-time="night"] .wizard-input-label,
+tw-story:not([data-time]) .wizard-input-label { color: #d8b874; }
+tw-story[data-time="night"] .wizard-select,
+tw-story:not([data-time]) .wizard-select {
+  background: #151832;
+  color: #e6dfd3;
+  border: 1px solid rgba(216, 184, 116, 0.6);
+}
+
+
+/* 🌅 УТРО (06:00 - 11:00) */
+tw-story[data-time="morning"] {
+  background-color: #9cb3c9 !important;
+  background-image: linear-gradient(180deg, #7c98b3 0%, #9cb3c9 35%, #cfc5cb 70%, #ebdcd0 100%) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #241d28 !important;
+}
+
+tw-story[data-time="morning"] .magic-portrait {
+  border: 1px solid rgba(88, 44, 66, 0.4);
+  box-shadow: 0 4px 18px rgba(36, 29, 40, 0.18);
+}
+tw-story[data-time="morning"] .wizard-divider { color: #5c3247; }
+tw-story[data-time="morning"] .wizard-divider::before,
+tw-story[data-time="morning"] .wizard-divider::after { border-bottom-color: rgba(92, 50, 71, 0.35); }
+tw-story[data-time="morning"] tw-link { color: #5c3247; font-weight: 600; }
+tw-story[data-time="morning"] tw-link::before { color: #9d425c; }
+
+tw-story[data-time="morning"] .wizard-input-label { color: #5c3247; font-weight: bold; }
+tw-story[data-time="morning"] .wizard-select {
+  background: #f3e6de;
+  color: #241d28;
+  border: 1px solid rgba(124, 152, 179, 0.7);
+}
+
+
+/* ☀️ ДЕНЬ (11:00 - 19:30) */
+tw-story[data-time="day"] {
+  background-color: #8da4be !important;
+  background-image: linear-gradient(180deg, #6c88a8 0%, #8fa8c4 45%, #b6cbde 80%, #dbe7f2 100%) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #1a2536 !important;
+}
+
+tw-story[data-time="day"] .magic-portrait {
+  border: 1px solid rgba(44, 62, 80, 0.4);
+  box-shadow: 0 4px 18px rgba(26, 37, 54, 0.18);
+}
+tw-story[data-time="day"] .wizard-divider { color: #2c3e50; }
+tw-story[data-time="day"] .wizard-divider::before,
+tw-story[data-time="day"] .wizard-divider::after { border-bottom-color: rgba(44, 62, 80, 0.35); }
+tw-story[data-time="day"] tw-link { color: #1e3a5f; font-weight: 600; }
+tw-story[data-time="day"] tw-link::before { color: #2563eb; }
+
+tw-story[data-time="day"] .wizard-input-label { color: #2c3e50; font-weight: bold; }
+tw-story[data-time="day"] .wizard-select {
+  background: #d4e2f0;
+  color: #1a2536;
+  border: 1px solid rgba(108, 136, 168, 0.7);
+}
+
+
+/* 🌇 ВЕЧЕР / ЗАКАТ (19:30 - 22:00) */
+tw-story[data-time="sunset"] {
+  background-color: #170b1c !important;
+  background-image: 
+    radial-gradient(1px 1px at 30px 25px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 150px 60px, #ffd4ec, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 270px 35px, #ffffff, rgba(0,0,0,0)),
+    linear-gradient(to top, #531c36 0%, #36143b 35%, #181335 70%, #0c0d22 100%) !important;
+  background-size: 350px 140px, 350px 140px, 350px 140px, 100% 100% !important;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat !important;
+  background-attachment: fixed !important;
+  color: #fae8eb !important;
+}
+
+tw-story[data-time="sunset"] .wizard-divider { color: #f472b6; }
+tw-story[data-time="sunset"] tw-link { color: #f9a8d4; }
+tw-story[data-time="sunset"] tw-link::before { color: #fb7185; }
+
+tw-story[data-time="sunset"] .wizard-input-label { color: #f472b6; }
+tw-story[data-time="sunset"] .wizard-select {
+  background: #2a1333;
+  color: #fae8eb;
+  border: 1px solid rgba(244, 114, 182, 0.6);
+}
+
+
+/* ======================================================
+   3. 🍁 ОСЕННЯЯ ТРАВОЛОГИЯ
+   ====================================================== */
+
+tw-story[tags~="travology"],
+tw-story:has(tw-passage[tags~="travology"]) {
+  background-color: var(--autumn-edge, #240c02) !important;
+  background-image: radial-gradient(circle at 50% 30%, var(--autumn-light, #632a09), var(--autumn-middle, #451b05) 60%, var(--autumn-edge, #240c02)) !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  color: #fffbeb !important;
+}
+
+tw-story[data-time="morning"] { --autumn-light: #96522b; --autumn-middle: #6a3316; --autumn-edge: #301208; }
+tw-story[data-time="sunset"] { --autumn-light: #59212b; --autumn-middle: #371322; --autumn-edge: #190910; }
+tw-story[data-time="night"] { --autumn-light: #282031; --autumn-middle: #1c1425; --autumn-edge: #0e0b15; }
+
+tw-story[tags~="travology"]::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath d='M45 40 Q60 15 67 28 Q77 10 83 28 Q93 20 90 40 Q105 48 93 62 Q97 75 80 72 Q73 90 63 75 Q50 82 53 65 Q35 58 45 40 Z' fill='%23ea580c' opacity='0.34' transform='rotate(15 60 50) scale(0.75)'/%3E%3Cpath d='M340 50 C330 35 345 25 340 10 C355 10 350 -5 365 0 C375 -15 390 -5 385 10 C400 15 395 30 380 40 C390 55 375 65 360 60 C350 75 335 65 340 50 Z' fill='%23f59e0b' opacity='0.36' transform='scale(0.8)'/%3E%3Cpath d='M190 180 Q170 210 200 250 Q220 210 190 180 Z' fill='%23fbbf24' opacity='0.28' transform='rotate(-25 190 210) scale(0.85)'/%3E%3Cpath d='M50 290 C40 275 55 265 50 250 C65 250 60 235 75 240 C85 225 100 235 95 250 C110 255 105 270 90 280 C100 295 85 305 70 300 C60 315 45 305 50 290 Z' fill='%23ea580c' opacity='0.35' transform='scale(0.75)'/%3E%3Cpath d='M330 310 Q345 285 352 298 Q362 280 368 298 Q378 290 375 310 Q390 318 378 332 Q382 345 365 342 Q358 360 348 345 Q335 352 338 335 Q320 328 330 310 Z' fill='%23f59e0b' opacity='0.36' transform='rotate(-20 350 320) scale(0.8)'/%3E%3C/svg%3E") !important;
+  background-size: 300px 300px !important;
+  background-repeat: repeat !important;
+}
+
+tw-story[tags~="travology"] .magic-portrait {
+  border: 1px solid rgba(251, 191, 36, 0.7);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 14px rgba(234, 88, 12, 0.4);
+}
+tw-story[tags~="travology"] .wizard-divider { color: #fde047; }
+tw-story[tags~="travology"] .wizard-divider::before,
+tw-story[tags~="travology"] .wizard-divider::after { border-bottom-color: rgba(253, 224, 71, 0.45); }
+tw-story[tags~="travology"] tw-link { color: #fef08a; }
+tw-story[tags~="travology"] tw-link::before { content: "🍂" !important; color: #f97316; }
+
+
+/* ======================================================
+   4. 🧪 ЗЕЛЬЕВАРИЕ
+   ====================================================== */
+
+tw-story[tags~="potions-dialogue"],
+tw-story:has(tw-passage[tags~="potions-dialogue"]) {
+  background-color: #020d07 !important;
+  background-image: radial-gradient(circle at 50% 85%, var(--potions-light, #092c18), var(--potions-middle, #03140b) 55%, #010603) !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  color: #dcfce7 !important;
+}
+
+tw-story[tags~="potions-dialogue"] .magic-portrait {
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.95), 0 0 14px rgba(34, 197, 94, 0.3);
+}
+tw-story[tags~="potions-dialogue"] .wizard-divider { color: #4ade80; }
+tw-story[tags~="potions-dialogue"] .wizard-divider::before,
+tw-story[tags~="potions-dialogue"] .wizard-divider::after { border-bottom-color: rgba(74, 222, 128, 0.35); }
+tw-story[tags~="potions-dialogue"] tw-link { color: #86efac; }
+tw-story[tags~="potions-dialogue"] tw-link::before { content: "🫧" !important; color: #4ade80; }
+
+.bubble { display: none !important; }
+
+tw-story[tags~="potions-dialogue"] .bubble,
+tw-story:has(tw-passage[tags~="potions-dialogue"]) .bubble {
+  display: block !important;
+  position: fixed;
+  bottom: -45px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(74, 222, 128, 0.3) 50%, rgba(20, 83, 45, 0.6) 100%);
+  border: 1px solid rgba(134, 239, 172, 0.7);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.b1 { left: 9%;  width: 14px; height: 14px; animation: riseA 5.6s -0.8s infinite linear; }
+.b2 { left: 23%; width: 23px; height: 23px; animation: riseB 8.4s -4.2s infinite linear; }
+.b3 { left: 37%; width: 10px; height: 10px; animation: riseA 4.9s -2.1s infinite linear; }
+.b4 { left: 51%; width: 19px; height: 19px; animation: riseC 7.1s -5.6s infinite linear; }
+.b5 { left: 65%; width: 13px; height: 13px; animation: riseB 5.3s -1.7s infinite linear; }
+.b6 { left: 77%; width: 25px; height: 25px; animation: riseA 9.2s -3.5s infinite linear; }
+.b7 { left: 87%; width: 11px; height: 11px; animation: riseC 4.6s -0.3s infinite linear; }
+.b8 { left: 94%; width: 17px; height: 17px; animation: riseB 6.8s -4.9s infinite linear; }
+
+@keyframes riseA {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 0.85; transform: translateY(-16vh) translateX(5px); }
+  50% { transform: translateY(-56vh) translateX(-6px); }
+  85% { opacity: 0.85; transform: translateY(-92vh) translateX(4px); }
+  100% { transform: translateY(-114vh) translateX(0); opacity: 0; }
+}
+
+@keyframes riseB {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 0.85; transform: translateY(-16vh) translateX(-6px); }
+  50% { transform: translateY(-54vh) translateX(7px); }
+  85% { opacity: 0.85; transform: translateY(-90vh) translateX(-4px); }
+  100% { transform: translateY(-114vh) translateX(0); opacity: 0; }
+}
+
+@keyframes riseC {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 0.85; transform: translateY(-22vh) translateX(3px); }
+  60% { transform: translateY(-65vh) translateX(-4px); }
+  85% { opacity: 0.85; transform: translateY(-90vh) translateX(2px); }
+  100% { transform: translateY(-114vh) translateX(0); opacity: 0; }
+}
+
+
+/* ======================================================
+   5. ДИНАМИЧЕСКИЕ ЭЛЕМЕНТЫ ФОРМЫ И КНОПКА
+   ====================================================== */
+
+.wizard-input-label {
+  display: block;
+  margin: 14px 0 4px;
+  font-size: 0.9em;
+  transition: color 0.4s ease;
+}
+
+.wizard-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-family: "Georgia", serif;
+  outline: none;
+  transition: all 0.4s ease;
+}
+
+/* Динамическая кнопка активации билета под освещение */
+.wizard-btn-action {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-family: "Georgia", serif;
+  font-style: italic;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.wizard-btn-action:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+
+/* Цвета кнопки для разных фаз */
+tw-story[data-time="night"] .wizard-btn-action,
+tw-story:not([data-time]) .wizard-btn-action {
+  background: rgba(21, 24, 50, 0.85);
+  border: 1px solid rgba(216, 184, 116, 0.6);
+  color: #d8b874;
+}
+
+tw-story[data-time="morning"] .wizard-btn-action {
+  background: rgba(108, 136, 168, 0.25);
+  border: 1px solid rgba(108, 136, 168, 0.7);
+  color: #1e3a5f;
+  font-weight: bold;
+}
+
+tw-story[data-time="day"] .wizard-btn-action {
+  background: rgba(124, 152, 179, 0.25);
+  border: 1px solid rgba(124, 152, 179, 0.7);
+  color: #5c3247;
+  font-weight: bold;
+}
+
+tw-story[data-time="sunset"] .wizard-btn-action {
+  background: rgba(42, 19, 51, 0.85);
+  border: 1px solid rgba(244, 114, 182, 0.6);
+  color: #f9a8d4;
+}
+
+.wizard-reset-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px dashed currentColor;
+  opacity: 0.75;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8em;
+  font-family: "Georgia", serif;
+  transition: opacity 0.3s ease;
+}
+
+.wizard-reset-btn:hover {
+  opacity: 1;
+}
+/* ======================================================
+   КОМПАКТНЫЕ ОТСТУПЫ МЕЖДУ АБЗАЦАМИ
+   ====================================================== */
+
+tw-story p {
+  margin-block-start: 0.5em !important;
+  margin-block-end: 0.5em !important;
+  line-height: 1.45 !important;
+}
+/* Mobile interaction and a frame with no crop. */
+tw-story { overflow-wrap: anywhere; }
+.magic-portrait { object-fit: contain; }
+.magic-portrait[data-unavailable] { min-height: 7rem; }
+tw-link { display: inline-block; padding-block: .45rem; }
+.wizard-btn-action, .wizard-reset-btn, .wizard-select { max-width: 100%; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; background-color: #06120c; }
+tw-story[tags~="potions-dialogue"] {
+  background-attachment: scroll !important;
+  background-size: 100% 100% !important;
+}
+tw-passage > br:first-of-type { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  tw-story, tw-passage, tw-link, .magic-portrait { transition: none; animation: none; }
+  .bubble { animation: none !important; opacity: 0; }
+}
+
+/* Harlowe inserts line breaks between raw HTML blocks. Their margins supply the spacing. */
+#quest-container > br, #quest-container > tw-consecutive-br,
+#quest-container div > br, #quest-container div > tw-consecutive-br,
+#register-screen > br, #register-screen > tw-consecutive-br,
+#register-confirmed > br, #register-confirmed > tw-consecutive-br {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  tw-transition-container.transition-in { animation: none !important; opacity: 1 !important; }
+}
+
+tw-story[data-time="morning"] { --potions-light: #184834; --potions-middle: #0c3020; }
+tw-story[data-time="sunset"] { --potions-light: #173a32; --potions-middle: #08201a; }
+tw-story[data-time="night"] { --potions-light: #0b211e; --potions-middle: #051311; }
+
+tw-story {display:block}
+tw-passage {display:block;max-width:36rem;margin:auto}
+</style>
+<tw-story><tw-passage><div id="register-screen">
+  <div style="text-align: center; margin-bottom: 20px;">
+    <h3 style="margin: 0 0 5px 0; font-family: Georgia, serif;">Читательский билет Хогвартса</h3>
+    <span style="font-size: 0.85em; opacity: 0.8; font-style: italic;">Библиотечный архив замка</span>
+  </div>
+
+  <p>В соответствии с правилами школьной Библиотеки, выдача книг, свитков и фолиантов разрешена только студентам с подтверждённым читательским билетом. Впишите свои данные для внесения в книгу учёта:</p>
+
+  <!-- 1. ИМЯ СТУДЕНТА -->
+  <label for="p-name" class="wizard-input-label">Имя студента:</label>
+  <select id="p-name" class="wizard-select">
+    <option value="" disabled selected>— Выберите ваше имя —</option>
+    
+    
+    
+    
+    
+  </select>
+
+  <label for="p-house" class="wizard-input-label">Факультет:</label>
+  <select id="p-house" class="wizard-select">
+    <option value="" disabled selected>— Выберите факультет —</option>
+    <option>Гриффиндор</option>
+    <option>Когтевран</option>
+    <option>Пуффендуй</option>
+    <option>Слизерин</option>
+  </select>
+
+  <label for="p-year" class="wizard-input-label">Курс обучения:</label>
+  <select id="p-year" class="wizard-select">
+    <option value="" disabled selected>— Выберите курс —</option>
+    <option value="1">I курс</option>
+    <option value="2">II курс</option>
+    <option value="3">III курс</option>
+    <option value="4">IV курс</option>
+    <option value="5">V курс</option>
+    <option value="6">VI курс</option>
+    <option value="7">VII курс</option>
+  </select>
+
+  <div class="wizard-divider" style="margin: 24px 0 18px 0;">❖ ✦ ❖</div>
+
+  <div style="text-align: center; margin-top: 25px;">
+    <button type="button" data-ticket-save class="wizard-btn-action">
+      Активировать читательский билет
+    </button>
+  </div>
+</div>
+
+<!-- ПОДТВЕРЖДЕНИЕ -->
+<div id="register-confirmed" style="display: none;">
+  <div style="text-align: center; margin-bottom: 12px; font-size: 1.1em; font-weight: bold; color: #22c55e; text-shadow: 0 0 8px rgba(34, 197, 94, 0.3);">
+    ✦ Читательский билет активирован ✦
+  </div>
+  
+  <p id="student-info" style="font-style: italic;"></p>
+  
+  <p>Ваш читательский билет успешно зарегистрирован — теперь вы официально можете пользоваться школьной библиотекой.</p>
+
+  <div class="wizard-divider">❖ ✦ ❖</div>
+
+  <div style="text-align: center; margin-top: 15px;">
+    <button data-ticket-reset class="wizard-reset-btn">
+      Сменить данные / Внести исправления
+    </button>
+  </div>
+</div>
+</tw-passage></tw-story>
+<script>const ticketStudents = {"emil-rozier": {"name": "Эмиль Розье", "year": 1, "house": "Когтевран", "ticketLabel": "Розье Эмиль"}, "aurora-rozier": {"name": "Аврора Розье", "year": 1, "house": "Когтевран", "ticketLabel": "Розье Аврора"}, "slavik": {"name": "Стэнли Дэнверс", "year": 1, "house": "Пуффендуй"}, "russell-borne": {"name": "Рассел Борн", "year": 1, "house": "Слизерин", "ticketLabel": "Борн Рассел"}, "moonthorn": {"name": "Маэлия Мунторн", "year": 2, "house": "Гриффиндор", "ticketLabel": "Мунторн Маэлия"}, "kotun": {"name": "Кирилл Котун", "year": 2, "house": "Слизерин", "ticketLabel": "Котун Кирилл"}, "pelmensky": {"name": "Пель-Менский де Марк-овка Блек", "year": 2, "house": "Гриффиндор", "ticketLabel": "Блек Пель-Менский де Марк-овка"}}; const ticketZone = "Europe/Moscow";
+const HogwartsIdentity = (() => {
+  const keys = ['PlayerId', 'PlayerName', 'PlayerHouse', 'PlayerYear', 'PlayerRegistered'];
+  function current(store, roster) {
+    const id = store.getItem('PlayerId');
+    return store.getItem('PlayerRegistered') === 'true' && Object.hasOwn(roster, id) ? id : null;
+  }
+  function save(store, roster, id, fields = {}) {
+    if (!Object.hasOwn(roster, id)) return;
+    const student = roster[id];
+    const values = [id, student.name, fields.house ?? student.house, String(fields.year ?? student.year), 'true'];
+    keys.forEach((key, index) => store.setItem(key, values[index]));
+  }
+  function clear(store) {
+    keys.forEach(key => store.removeItem(key));
+  }
+  function access(roster, rule, id, talked = false) {
+    if (!id || !Object.hasOwn(roster, id)) return 'unregistered';
+    if (rule.anyRegistered || rule.students?.includes(id) || rule.years?.includes(roster[id].year)) return 'quest';
+    return talked ? 'stub-done' : 'stub';
+  }
+  return {current, save, clear, access};
+})();
+(() => {
+  const form = document.querySelector('#register-screen');
+  const confirmed = document.querySelector('#register-confirmed');
+  const names = document.querySelector('#p-name');
+  const house = document.querySelector('#p-house');
+  const year = document.querySelector('#p-year');
+  const save = form.querySelector('[data-ticket-save]');
+  const identity = HogwartsIdentity;
+  const store = localStorage;
+  const students = Object.entries(ticketStudents).sort(([, first], [, second]) =>
+    Number(!!first.pendingName) - Number(!!second.pendingName) ||
+    (first.ticketLabel || first.name).localeCompare(second.ticketLabel || second.name, 'ru'));
+  for (const [id, student] of students) {
+    names.add(new Option(student.ticketLabel || student.name, id));
+  }
+
+  function updateSelection() {
+    save.disabled = !(names.value && house.value && year.value);
+  }
+
+  function sync() {
+    const id = identity.current(store, ticketStudents);
+    form.style.display = id ? 'none' : '';
+    confirmed.style.display = id ? 'block' : 'none';
+    if (id) {
+      const student = ticketStudents[id];
+      store.setItem('PlayerName', student.name);
+      confirmed.querySelector('#student-info').textContent = '«Владелец билета: ' + student.name + '.»';
+    }
+    updateSelection();
+  }
+
+  [names, house, year].forEach(field => field.addEventListener('change', updateSelection));
+  save.addEventListener('click', () => {
+    if (save.disabled) return;
+    identity.save(store, ticketStudents, names.value, {house: house.value, year: year.value});
+    sync();
+  });
+  confirmed.querySelector('[data-ticket-reset]').addEventListener('click', () => {
+    identity.clear(store);
+    [names, house, year].forEach(field => { field.selectedIndex = 0; });
+    sync();
+  });
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    timeZone: ticketZone, hour: 'numeric', hourCycle: 'h23',
+  }).formatToParts(new Date()).find(part => part.type === 'hour').value);
+  document.querySelector('tw-story').dataset.time =
+    hour < 6 || hour >= 22 ? 'night' : hour < 11 ? 'morning' : hour < 19 ? 'day' : 'sunset';
+  sync();
+})();
+</script></html>
